@@ -1,0 +1,225 @@
+[Include : Receipt Json.txt]
+[Function : ReceiptFunction]
+	
+/*50:Msg Box	: "Hello"	: "test"*/
+	
+					/*Arrey (Message)*/
+
+	Variable		: Download_Receipt_tallycode				: String                                  
+	Variable		: Download_Receipt_tallyname				: String                                  
+	Variable		: Download_Receipt_tallyserialno			: String                                  
+	Variable		: Download_Receipt_Paymentguid				: String                                  
+	Variable		: Download_Receipt_ipaddress				: String                                  
+	Variable		: Download_Receipt_systemname				: String                                  
+	Variable		: Download_Receipt_createduser				: String                                  
+	Variable		: Download_Receipt_requesttype				: String
+	
+						/*Arrey(Receiptlist)*/
+						
+	Variable		: Download_Receipt_invoicenumber			: String                                  
+	Variable		: Download_Receipt_invoicedate				: String                                  
+	Variable		: Download_Receipt_narration				: String                                
+	Variable		: Download_Receipt_customername				: String                                 
+	Variable		: Download_Receipt_vchtype					: String                                 
+	Variable		: Download_Receipt_invoicemode				: String                                 
+	Variable		: Download_Receipt_subvalue					: String                                   
+	Variable		: Download_Receipt_roundoffledger			: String                                  
+	Variable		: Download_Receipt_roundoffamount			: String                                
+	Variable		: Download_Receipt_invoicevalue				: String
+	
+						/*Arrey(vchledgerlist_Recei)*/
+
+	Variable		: Download_Receipt_invoicenumber			: String                                  
+	Variable		: Download_Receipt_additionalledger			: String                                 
+	Variable		: Download_Receipt_parent					: String                                 
+	Variable		: Download_Receipt_rateofpercentage			: String                                
+	Variable		: Download_Receipt_additionalledgervalue	: String
+	
+						/*Arrey(bankAllocation_Rece)*/
+
+;	Variable		: Download_Receipt_invoicenumber			: String
+	Variable		: Download_Receipt_invoicenumber		    : String                                					      
+	Variable		: Download_Receipt_transactiontype		    : String                                 					      
+	Variable		: Download_Receipt_transactionAmount	    : String                                					      
+	Variable		: Download_Receipt_instNo				    : String                                 					      
+	Variable		: Download_Receipt_instDate			        : String                                 					      
+	Variable		: Download_Receipt_bankname			        : String                                  
+    Variable		: Download_Receipt_favouringNameReceivedName: String
+	
+;*************************************** I'Dont Exectly This Variable *******************************************
+
+	Variable		:  Download_Receipt_party_name				: String                                                          
+    Variable		:  Check_Receipt_VoucherNo	                : String				                                            
+    Variable		:  Download_Reeceipt_STK_product	        : String							                                
+    Variable		:  Download_Reeceipt_ledger			        : String
+							
+;*****************************************************************************************************************
+
+	Variable		: ProgressCount								: Number
+	Variable		: TotalSales1								: Number:1
+	
+10			:	Set	: ProgressCount	:1
+20			: 	If	: (##TotalSales1>0)
+30			:	Else
+35			: 	End If
+;--------------------------------------------------Log If Condition -----------------------------------------------------------------------------
+39			: 	If	: $$LastResult 
+45			:	Else
+49			:	End If	
+
+;---------------------------------------------------------NetWork If Condition---------------------------------------------------------------------
+52			:	if	:not $$IsInternetActive
+53			:	Msg Box:@@MsgTitleInfo	: @@MsgNetworkAvbl
+55			:	Return
+58			:	End If
+
+;-----------------------------------------------LicenseActive If Condition----------------------------------------------------------------------------------------------------
+/*
+62			:	If	: not $$IsEmpty:$$LicenseInfo:SerialNumber      
+63			:	Call	: LicenseActive
+65			: 	Else	
+76			:	Msg Box	: @@Infarmation:@@ActiveLicense
+80			:	End If
+85			:	Return
+
+*/
+;__________________________________________________ Walk Download_Trans_Receipt,message________________________________________________________________________________________________________
+
+
+100			:	Walk Collection	: Download_Trans_Receipt	/*1*/
+110			:	Walk Collection	: message					/*2*/
+115			:	Set	:	Download_Receipt_tallycode			: $$LocaleString:$tallycode					
+120			:	Set	:	Download_Receipt_tallyname			: $$LocaleString:$tallyname				   	
+130			:	Set	:	Download_Receipt_tallyserialno		: $$LocaleString:$tallyserialno				
+140			:	Set	: 	Download_Receipt_Paymentguid		: $$LocaleString:$Paymentguid	 			
+150			:	Set	:   Download_Receipt_ipaddress			: $$LocaleString:$ipaddress		 
+160			:	Set :   Download_Receipt_systemname			: $$LocaleString:$systemname	                             
+170			:	Set	:   Download_Receipt_createduser		: $$LocaleString:$createduser	                         
+180			:	Set	:   Download_Receipt_requesttype		: $$LocaleString:$requesttype
+190			: 	If	:	##Download_Receipt_tallycode="111999"
+191			: 	Else	
+192			: 	End If
+
+200:Query Box:"Do you want Download Receipt Tranction":Yes:No
+
+;---------------------------------------------------Walk Receiptlist--------------------------------------------------------------------------------------------------------------------
+250			:	Walk Collection	: Receiptlist	/*3*/
+260			:	New Object		: Voucher
+270			:	Set	:	Download_Receipt_invoicenumber		: $$LocaleString:$invoicenumber		                                                                              
+280			:	Set	:   Download_Receipt_invoicedate		:"01-09-2025" 		                                                                              
+290			:	Set	:   Download_Receipt_narration			: $narration	
+295			:	Set	:	Download_Receipt_party_name			: $$LocaleString:$Name:Ledger:$customername	                                                                              
+300			:	Set	:	Download_Receipt_customername		: $$LocaleString:$customername;		                                                                              
+310			:	Set	:   Download_Receipt_vchtype			: $$VchTypeReceipt                                                                            
+320			:	Set	:   Download_Receipt_invoicemode		: $$LocaleString:$invoicemode				                                                                              
+330			:	Set	:   Download_Receipt_subvalue			: $$LocaleString:$subvalue			                                                                             
+340			:	Set	:   Download_Receipt_roundoffledger		: $$LocaleString:$roundoffledger	                                                                              
+350			:	Set	:   Download_Receipt_roundoffamount		: $$LocaleString:$roundoffamount			                                                                            
+360			:	Set	:   Download_Receipt_invoicevalue		: $$LocaleString:$invoicevalue	
+370			:	If	:	(not($$IsEmpty:##Download_Receipt_party_name))
+380			:	Set :	Check_Receipt_VoucherNo:($$CollectionFieldByKey:$VoucherNumber:($$String:##Download_Receipt_invoicenumber+$$String:##Download_Receipt_vchtype):CheckReceiptVchAvailabilit)
+383			:	Else
+385			:	End If
+
+
+					
+460			:	Set	:	SVViewName						    : $$SysName:AcctgVchView
+470			:	Set Value	: DATE						    : ##Download_Receipt_invoicedate
+480			:	Set Value	: NARRATION					    : $narration
+500			:	Set Value	: PARTYLEDGERNAME			    : ##Download_Receipt_customername
+510			:	Set Value	: PERSISTEDVIEW				    : if ##Download_Receipt_invoicemode = " Inventory View " Then " Invoice Voucher View" Else  " Accounting Voucher View "
+520			:	Set Value	: IsInvoice					    : Yes
+530			:	Set Value	: VOUCHERTYPENAME			    : ##Download_Receipt_vchtype
+550			:	Set Value	: VOUCHERNUMBER				    : ##Download_Receipt_invoicenumber
+560			:	Set Value	: date						    : ##Download_Receipt_invoicedate
+570			:	Set Value	: narration					    : ##Download_Receipt_narration
+580			:	Set Value	: LedgerName				    : ##Download_Receipt_customername
+590			:	Set Value	: VOUCHERTYPENAME			    : ##Download_Receipt_vchtype
+600			:	Set Value	: PERSISTEDVIEW				    : ##Download_Receipt_invoicemode                                                                                                                                        
+640			:	Set Value	: Amount					    : ##Download_Receipt_invoicevalue
+
+;----------------------------------------Walk vchledgerlist ----------------------------------------------------------------------
+
+700			:	Walk Collection	: vchledgerlist /*4*/																		                  
+720			:	Set		: Download_Receipt_additionalledger		 : $$LocaleString:$additionalledger;"C A/c Hdfc Bank ITC Branch Anna Salai"																                  
+730			:	Set		: Download_Receipt_parent				 : $$LocaleString:$parent																				                  
+740			:	Set		: Download_Receipt_rateofpercentage		 : $$LocaleString:$rateofpercentage																		                  
+750			:	Set		: Download_Receipt_additionalledgervalue : $$LocaleString:$additionalledgervalue
+830			: 	Insert Collection Object			             : ALLLEDGERENTRIES	   
+840A		:	Set Value	: LedgerName			             : ##Download_Receipt_customername	   
+840B		:	Set Value	: IsDeemedPositive		             : No 	
+840C		:	Set Value	: ISPARTYLEDGER			             : Yes		
+840D	   	:	Set Value	: Amount				             : ##Download_Receipt_additionalledgervalue
+840E	   	:	Insert Collection Object			             : ALLLEDGERENTRIES		
+879	   		:	Set Value	: LedgerName			             : ##Download_Receipt_additionalledger
+880	   		:	Set Value	: IsDeemedPositive		             : yes
+885	   		:	Set Value	: ISLASTDEEMEDPOSITIVE	             : Yes
+889			:	Set Value	: Amount				             : "-"+##Download_Receipt_additionalledgervalue 
+
+899			: End Walk  /*vchledgerlist*/
+
+
+;-------------------------------------- Walk BankAllocation ---------------------------------------------------------------
+900:Walk Collection	: BankAllocation_Rec
+
+910			 : Set	: Download_Receipt_transactiontype				: $$LocaleString:$transactiontype																													
+920          : Set	: Download_Receipt_transactionAmount			: $$LocaleString:$transactionAmount																										
+930          : Set  : Download_Receipt_instNo						: $$LocaleString:$instNo																													
+940          : Set 	: Download_Receipt_instDate						: $$LocaleString:$instDate																													
+950          : Set  : Download_Receipt_bankname						: $$LocaleString:$bankname										
+960          : Set  : Download_Receipt_favouringNameReceivedName	: $$LocaleString:$favouringNameReceivedName
+
+											
+970			 : Insert Collection Object :  BANKALLOCATIONS                     																				
+980          : Set Value	: DATE				                    : $$Date:"01-09-2025"																				
+990          : Set Value	: INSTRUMENTDATE	                    : $$Date:"01-09-2025"
+995			 : Set Value	: Name 				                    : $$MakeUniqueID 			                    
+1000         : Set Value	: TRANSACTIONTYPE	                    : "Cheque"								                    
+1010         : Set Value	: BANKNAME			                    : "Punjab National Bank"							                
+1020         : Set Value	: INSTRUMENTNUMBER	                    : "PUNBO24216895434";##Download_Receipt_instNo										                    
+1030         : SET VALUE	: UniqueReferenceNumber	                : $$MakeTallyUniqueID                   
+1040         : Set Value	: STATUS			                    : No
+1050		 : Set Value	: PAYMENTMODE		                    : "Transacted"
+1070         : Set Value	: ISCONNECTEDPAYMENT                    : No
+1080		 : Set Value	: ISSPLIT			                    : No
+1090		 : Set Value	: ISCONTRACTUSED	                    : No
+1100         : Set Value	: AMOUNT			                    : $$TgtObject:$$AsAmount:"10000.00";##Download_Receipt_transactionAmounts
+2000         : Set Target:....	
+
+2010		 : Log Target:TEST.log    
+2050		 : Create Target	
+2060	     : Msg Box	    :	"Sccess"		: "Receipt Vouchers Imported Successfully"
+	   
+;---------------------------------End Walk --------------------------------------------------------------------------------------
+
+	   
+3001   :	End Walk  /*BankAllocation_Rec*/
+3002   :	End Walk    /*Receiptlist*/
+3003   :	End Walk	/*Download_Trans_Receipt*/                        
+3004   :	End Walk     /* message	*/		
+ 
+;--------------------------------------------------------------------------------------------------------------------------------
+
+[Variable:CommonVariableUpdateReceipt]
+	
+	Variables	: VRNO    				:String
+	Variables	: APIRESULT_Msg			:String
+	Variables	: INVOICETYPES 			:String
+	Variables	: VRDATE    			:String
+	Variables	: APIRESULT_STATUS		:String
+			
+[Collection : CheckReceiptVchAvailabilit]
+	
+	Type			: Vouchers	: VoucherType
+	Child Of		: ##Download_Receipt_vchtype
+	Native Method	: VoucherNumber,VoucherTypeName,MasterID
+	Aggr Method		: LastVoucherNumber1  : Last : $VoucherNumber
+	Search Key		: $VoucherNumber+$$String:##Download_Receipt_vchtype
+	
+
+[System	: Formulae]
+ActiveLicense	: $$LocaleString:"Your Using Education Mode,Please Activeted License!"
+Infarmation		: $$LocaleString:"Information"	
+
+	
+

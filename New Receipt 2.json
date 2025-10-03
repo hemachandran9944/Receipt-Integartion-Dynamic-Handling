@@ -1,0 +1,46 @@
+{
+   "message":{
+      "tallycode":"111999",
+      "tallyname":"Demomaster",
+      "tallyserialno":"",
+      "Paymentguid":"",
+      "ipaddress":"",
+      "systemname":"",
+      "createduser":"",
+      "requesttype":"Receipt",
+      "Receiptlist":[
+         {
+            "invoicenumber":"PY/3003",
+            "invoicedate":"01/09/2025",
+            "narration":"Inv No. GST/792/24-25 - Receipt of emery sheet G400 & G320",
+            "customername":"SAHYADRI FARMS POST HARVEST CARE LIMITED ",
+            "vchtype":"Receipt",
+            "invoicemode":"Accounting Voucher View",
+            "subvalue":"",
+            "roundoffledger":"",
+            "roundoffamount":"",
+            "invoicevalue":"",
+            "vchledgerlist":[
+               {
+                  "invoicenumber":"PY/3003",
+                  "additionalledger":"C A/c Hdfc Bank ITC Branch Anna Salai",
+                  "parent":"Bank Accounts",
+                  "rateofpercentage":"",
+                  "additionalledgervalue":"10000.00"
+               }
+            ],
+            "BankAllocation_Rec":[
+               {
+                  "invoicenumber":"PY/3003",
+                  "transactiontype":"Cheque",
+                  "transactionAmount":"10000.00",
+                  "instNo":"PUNBO24216895434",
+                  "instDate":"01/09/2025",
+                  "bankname":"Punjab National Bank",
+                  "favouringNameReceivedName":""
+               }
+            ]
+         }
+      ]
+   }
+}

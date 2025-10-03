@@ -1,0 +1,126 @@
+[#Field: Default]
+		
+Add		: Tooltip	: $$DescName
+
+
+[#Menu	 : Gateway Of Tally]
+	
+	Add		: Key Item	: After	: @@locIndentUtilities	: @@DownloadReceipt	: D	:	Menu	: ReceiptTrancation
+
+
+
+[System :Formula]
+	
+	DownloadReceipt	: "DownLoadReceipt"
+
+	DownloadReceipt	: DownloadReceipt
+
+[Menu : ReceiptTrancation]
+	
+	Title	: $$LocaleString:"DownLoadReceipt"
+
+	Indent	: @@DownloadReceipt
+
+	Key Item: "DownlodeReceiptJson"	      : J : Call	: ReceiptFunction
+	
+[System	: Formula]
+	
+	RecepitVoucherPath	:$$LocaleString:"D:\MazeWork Project\GCR Project\GCR Json Tag\Json All Tag\New Receipt 2.json"
+
+[Collection : Download_Trans_Receipt]
+	
+	Data Source	: File JSON	: @@RecepitVoucherPath
+	
+[Collection	: Download_Trans_Receipt2]
+	
+	JSON Object	: Download_Trans_Receipt
+	
+	Client Only	: Yes
+	
+	Fetch		: .*.
+	
+[Object	: Download_Trans_Receipt]
+	
+	Collection	: message	:	message
+
+[Object : message]
+	
+	Storage		:	tallycode			: String
+					
+	Storage		:	tallyname			: String
+					
+	Storage		:	tallyserialno		: String
+					
+	Storage		:	Paymentguid			: String
+					
+	Storage		:	ipaddress			: String
+					
+	Storage		:	systemname			: String
+					
+	Storage		:	createduser			: String
+					
+	Storage		:	requesttype			: String
+					
+	Collection	:	Receiptlist			: Receiptlist
+	
+	
+	
+[Object	: Receiptlist]
+	
+	Storage		:	invoicenumber		: String
+	
+	Storage		:	invoicedate			: String
+	
+	Storage		: 	narration			: String
+	
+	Storage		: 	customername		: String
+	
+	Storage		:	vchtype				: String
+	
+	Storage		:	invoicemode			: String
+	
+	Storage		:	subvalue			: String
+	
+	Storage		:	roundoffledger		: String
+	
+	Storage		:	roundoffamount		: String
+		
+	Storage		:	invoicevalue		: String
+	
+	Collection  :   vchledgerlist      : vchledgerlist
+	
+	Collection  :   BankAllocation_Rec  : BankAllocation_Rec
+	
+ 	
+[Object : vchledgerlist]
+	
+	Storage		:	invoicenumber		: String
+	
+	Storage		:	additionalledger	: String
+	
+	Storage		:	parent				: String
+	
+	Storage		:	rateofpercentage	: String
+	
+	Storage		:	additionalledgervalue: String
+	 	
+
+[Object : BankAllocation_Rec]			
+	
+	Storage		: 	invoicenumber		       : String
+										       
+	Storage		:	transactiontype		       : String
+										       
+	Storage		: 	transactionAmount	       : String
+										       
+	Storage		: 	instNo				       : String
+										       
+	Storage		: 	instDate			       : String
+										       
+	Storage		: 	bankname			       : String
+	
+	Storage		:	favouringNameReceivedName  : String
+	
+	
+	
+	
